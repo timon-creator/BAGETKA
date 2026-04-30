@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAGETKA | Premium Street Food</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">BAGET<span>KA</span></div>
+        <ul class="nav-links">
+            <li><a href="#domov">Domov</a></li>
+            <li><a href="#bagety">Bagety</a></li>
+            <li><a href="#burgre">Burgre</a></li>
+            <li><a href="#napoje">Nápoje</a></li>
+            <li><a href="#vlastne">Vlastný Mix</a></li>
+        </ul>
+        <div class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
+    </nav>
+
+    <header id="domov" class="hero">
+        <div class="hero-content">
+            <h1>LEGENDÁRNE CHUTE</h1>
+            <p>Ručne pripravované bagety a burgre z lokálnych surovín každý deň.</p>
+            <a href="#vlastne" class="cta-button">POSKLADAJ SI VLASTNÚ</a>
+        </div>
+    </header>
+
+    <main class="menu-container">
+        
+        <section id="bagety" class="menu-section">
+            <h2 class="category-header">🥖 Čerstvé Bagety</h2>
+            <div class="grid" id="bagety-grid"></div>
+        </section>
+
+        <section id="burgre" class="menu-section">
+            <h2 class="category-header">🍔 Premium Burgre</h2>
+            <div class="grid" id="burgre-grid"></div>
+        </section>
+
+        <section id="vlastne" class="menu-section">
+            <h2 class="category-header">🛠️ Konfigurátor</h2>
+            <div class="customizer-box">
+                <h3>Vyskladaj si svoje jedlo</h3>
+                <div class="custom-header">
+                    <button onclick="setCustomType('bageta')" id="btn-c-bageta" class="active-tab">Vlastná Bageta (3.50€)</button>
+                    <button onclick="setCustomType('burger')" id="btn-c-burger">Vlastný Burger (5.90€)</button>
+                </div>
+                <div id="ingredients-list" class="ingredients-grid"></div>
+                <div class="custom-footer">
+                    <span id="custom-total-display">Cena: 3.50 €</span>
+                    <button onclick="addCustomToCart()" class="add-btn" style="background: var(--accent); color: black;">Pridať do košíka</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="napoje" class="menu-section">
+            <h2 class="category-header">🥤 Nápoje</h2>
+            <div class="grid" id="napoje-grid"></div>
+        </section>
+
+    </main>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h2 style="color: var(--accent); margin-bottom: 20px;">Tvoj Košík</h2>
+            <div id="cart-items-list"></div>
+            <div class="cart-total-section">
+                <p>Spolu: <span id="final-price">0.00 €</span></p>
+                <button onclick="showCheckout()" id="btn-to-checkout" class="cta-button" style="width: 100%;">Objednať</button>
+            </div>
+
+            <div id="checkout-form" class="hidden">
+                <h3 style="margin: 20px 0 10px;">Doručovacie údaje</h3>
+                <input type="text" id="form-name" placeholder="Meno a priezvisko" class="input-field">
+                <input type="text" id="form-address" placeholder="Adresa (Ulica, Mesto)" class="input-field">
+                <select id="form-payment" class="input-field">
+                    <option value="Hotovosť">Hotovosť / Karta pri prevzatí</option>
+                    <option value="Karta Online">Karta Online</option>
+                </select>
+                <button onclick="finishOrder()" class="cta-button" style="width: 100%; background: #27ae60;">POTVRDIŤ A ZAPLATIŤ</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>BAGETKA Street Food | Otvorené 08:00 - 22:00</p>
+        <p>Ulica Chutná 12, Bratislava</p>
+    </footer>
+
+    <script>
+        const produkty = {
+            bagety: [
+                { id: 1, meno: "Tuniaková Klasika", cena: 5.20, img: "https://images.unsplash.com/photo-1553909489-cd47e0907980?w=400", desc: "Tuniak, červená cibuľka, vajce, majonéza." },
+                { id: 2, meno: "Sweet Chilli Kurča", cena: 5.50, img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=400", desc: "Grilované kuracie prsia, sweet-chilli, paprika." },
+                { id: 3, meno: "Veggie Garden", cena: 4.90, img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400", desc: "Mozzarella, bazalkové pesto, paradajky." },
+                { id: 4, meno: "Slaninový Špeciál", cena: 5.80, img: "https://images.unsplash.com/photo-1603903631889-b5f3ba4d5b9b?w=400", desc: "Chrumkavá slanina, cheddar, smažená cibuľka." },
+                { id: 5, meno: "Roast Beef Bageta", cena: 6.50, img: "https://images.unsplash.com/photo-1559466273-d95e72debaf8?w=400", desc: "Hovädzie plátky, chrenový dresing, rukola." }
+            ],
+            burgre: [
+                { id: 6, meno: "Bacon Smash Burger", cena: 8.90, img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400", desc: "Hovädzie, slanina, cheddar, mayo." },
+                { id: 7, meno: "Triple Cheese Burger", cena: 8.50, img: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400", desc: "3 druhy syra, karamelizovaná cibuľa." },
+                { id: 8, meno: "Chilli Inferno", cena: 9.20, img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400", desc: "Habanero dresing, jalapeños, hovädzie mäso." },
+                { id: 9, meno: "Chicken Deluxe", cena: 7.90, img: "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?w=400", desc: "Chrumkavý kurací rezeň, šalát, bylinkový dresing." },
+                { id: 10, meno: "Guacamole Burger", cena: 9.50, img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400", desc: "Hovädzie mäso, avokádové guacamole, nachos." }
+            ],
+            napoje: [
+                { id: 11, meno: "Domáca Limonáda", cena: 2.50, img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=200" },
+                { id: 12, meno: "Pepsi 0.5l", cena: 1.90, img: "https://static-new.kosik.sk/k3wCdnContainerk3w-static-ne-sk-prod/images/thumbs/d9/430x400x1_d9novcu2comd.png" },
+                { id: 13, meno: "Kofola 0.5l", cena: 1.50, img: "https://digitalcontent.api.tesco.com/v2/media/ghs/899f265e-b346-4c57-a0f3-947cde22e267/8b9de8ed-0a69-4255-961a-b7d2c37fe647_1529053620.jpeg?h=960&w=960"},
+                { id: 14, meno: "Espresso", cena: 1.80, img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=200" },
+                { id: 16, meno: "Vinea 0.5l", cena: 1.90, img: "https://static-new.kosik.sk/k3wCdnContainerk3w-static-ne-sk-prod/images/thumbs/h6/430x400x1_h65iyyj1rvqd.jpg" },
+                { id: 17, meno: "Red Bull", cena: 2.50, img: "https://static-new.kosik.sk/k3wCdnContainerk3w-static-ne-sk-prod/images/thumbs/u9/430x400x1_u9xpxf0kbvb6.png" },
+                { id: 18, meno: "Ľadový Čaj", cena: 1.80, img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=200" },
+                { id: 19, meno: "Minerálka", cena: 1.20, img: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=200" },
+                { id: 20, meno: "Fresh Pomaranč", cena: 3.20, img: "https://images.unsplash.com/photo-1613478223719-2ab802602423?w=200" }
+            ],
+            ingrediencie: [
+                { meno: "Slanina", cena: 0.80 }, { meno: "Extra syr", cena: 0.60 },
+                { meno: "Vajíčko", cena: 0.50 }, { meno: "Jalapeños", cena: 0.40 },
+                { meno: "Avokádo", cena: 1.20 }, { meno: "Kukurica", cena: 0.30 }
+            ]
+        };
+
+        let kosik = [];
+        let customType = 'bageta';
+
+        function init() {
+            renderSection('bagety-grid', produkty.bagety);
+            renderSection('burgre-grid', produkty.burgre);
+            renderSection('napoje-grid', produkty.napoje);
+            renderIngredients();
+        }
+
+        function renderSection(gridId, items) {
+            const grid = document.getElementById(gridId);
+            items.forEach(item => {
+                grid.innerHTML += `
+                    <div class="item-card">
+                        <img src="${item.img}" alt="${item.meno}">
+                        <h3>${item.meno}</h3>
+                        <p>${item.desc || ""}</p>
+                        <div class="card-footer">
+                            <span class="price">${item.cena.toFixed(2)} €</span>
+                            <button class="add-btn" onclick="addToCart('${item.meno}', ${item.cena})">Pridať</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function renderIngredients() {
+            const container = document.getElementById('ingredients-list');
+            container.innerHTML = produkty.ingrediencie.map(ing => `
+                <div class="ing-item">
+                    <input type="checkbox" class="ing-check" data-price="${ing.cena}" data-name="${ing.meno}" onchange="updateCustomPrice()">
+                    <span>${ing.meno} (+${ing.cena.toFixed(2)}€)</span>
+                </div>
+            `).join('');
+        }
+
+        function setCustomType(type) {
+            customType = type;
+            document.getElementById('btn-c-bageta').className = type === 'bageta' ? 'active-tab' : '';
+            document.getElementById('btn-c-burger').className = type === 'burger' ? 'active-tab' : '';
+            updateCustomPrice();
+        }
+
+        function updateCustomPrice() {
+            let total = customType === 'bageta' ? 3.50 : 5.90;
+            document.querySelectorAll('.ing-check:checked').forEach(el => total += parseFloat(el.dataset.price));
+            document.getElementById('custom-total-display').innerText = `Cena: ${total.toFixed(2)} €`;
+        }
+
+        function addToCart(name, price) {
+            kosik.push({ name, price });
+            updateCartUI();
+        }
+
+        function addCustomToCart() {
+            let base = customType === 'bageta' ? 3.50 : 5.90;
+            let extras = [];
+            let extraPrice = 0;
+            document.querySelectorAll('.ing-check:checked').forEach(el => {
+                extras.push(el.dataset.name);
+                extraPrice += parseFloat(el.dataset.price);
+            });
+            addToCart(`Vlastná ${customType} (${extras.join(', ') || 'základ'})`, base + extraPrice);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = kosik.length;
+            const list = document.getElementById('cart-items-list');
+            let total = 0;
+            list.innerHTML = kosik.map((item, index) => {
+                total += item.price;
+                return `<div class="cart-item">
+                    <span>${item.name}</span>
+                    <span>${item.price.toFixed(2)} € <button onclick="removeItem(${index})">✖</button></span>
+                </div>`;
+            }).join('');
+            document.getElementById('final-price').innerText = total.toFixed(2) + " €";
+        }
+
+        function removeItem(i) { kosik.splice(i, 1); updateCartUI(); }
+        function toggleCart() { 
+            const m = document.getElementById('cart-modal');
+            m.style.display = m.style.display === 'block' ? 'none' : 'block';
+        }
+        function showCheckout() {
+            if(kosik.length === 0) return alert("Košík je prázdny!");
+            document.getElementById('checkout-form').classList.remove('hidden');
+        }
+        function finishOrder() {
+            const n = document.getElementById('form-name').value;
+            const a = document.getElementById('form-address').value;
+            if(!n || !a) return alert("Zadajte údaje!");
+            alert(`Ďakujeme ${n}! Objednávka bola prijatá. Smerujeme na adresu ${a}.`);
+            kosik = []; updateCartUI(); toggleCart(); location.reload();
+        }
+
+        init();
+    </script>
+</body>
+</html>

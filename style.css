@@ -1,0 +1,76 @@
+:root {
+    --bg-dark: #121212;
+    --card-bg: #1e1e1e;
+    --accent: #ffcc00;
+    --text-light: #ffffff;
+    --text-gray: #b3b3b3;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; scroll-behavior: smooth; }
+
+body { background-color: var(--bg-dark); color: var(--text-light); }
+
+/* Navigácia */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 8%; background: rgba(0,0,0,0.95);
+    position: fixed; width: 100%; top: 0; z-index: 1000;
+    border-bottom: 2px solid var(--accent);
+}
+.logo { font-family: 'Oswald', sans-serif; font-size: 2rem; font-weight: bold; }
+.logo span { color: var(--accent); }
+.nav-links { display: flex; list-style: none; }
+.nav-links a { text-decoration: none; color: white; margin: 0 15px; font-weight: bold; text-transform: uppercase; transition: 0.3s; }
+.nav-links a:hover { color: var(--accent); }
+.cart-icon { font-size: 1.5rem; cursor: pointer; position: relative; }
+
+/* Hero */
+.hero {
+    height: 70vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1559466273-d95e72debaf8?w=1200');
+    background-size: cover; background-position: center;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.hero h1 { font-family: 'Oswald', sans-serif; font-size: 4.5rem; color: var(--accent); line-height: 1; }
+.cta-button {
+    display: inline-block; margin-top: 25px; padding: 15px 35px;
+    background: var(--accent); color: black; text-decoration: none;
+    font-weight: bold; border-radius: 5px; cursor: pointer; border: none;
+}
+
+/* Menu */
+.menu-container { padding: 80px 8%; }
+.category-header { font-family: 'Oswald', sans-serif; font-size: 2.5rem; margin: 50px 0 30px; border-bottom: 3px solid var(--accent); display: inline-block; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+
+/* Karta Produktu */
+.item-card { background: var(--card-bg); border-radius: 12px; padding: 15px; border: 1px solid #333; transition: 0.3s; }
+.item-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+.item-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+.item-card h3 { color: var(--accent); margin-bottom: 8px; }
+.item-card p { font-size: 0.9rem; color: var(--text-gray); min-height: 40px; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+.price { font-size: 1.2rem; font-weight: bold; }
+.add-btn { background: transparent; border: 2px solid var(--accent); color: var(--accent); padding: 6px 15px; cursor: pointer; border-radius: 4px; font-weight: bold; }
+.add-btn:hover { background: var(--accent); color: black; }
+
+/* Konfigurátor */
+.customizer-box { background: var(--card-bg); padding: 30px; border-radius: 15px; border: 2px dashed var(--accent); }
+.custom-header { display: flex; gap: 10px; margin: 20px 0; }
+.custom-header button { flex: 1; padding: 10px; background: #333; border: none; color: white; cursor: pointer; }
+.active-tab { background: var(--accent) !important; color: black !important; font-weight: bold; }
+.ingredients-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.ing-item { background: #2a2a2a; padding: 10px; border-radius: 5px; display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.custom-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid #444; }
+
+/* Košík Modal */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); }
+.modal-content { background: #1a1a1a; margin: 5% auto; padding: 30px; width: 90%; max-width: 500px; border-radius: 15px; position: relative; }
+.close { position: absolute; right: 20px; top: 10px; font-size: 30px; cursor: pointer; }
+.cart-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #333; }
+.cart-item button { background: none; border: none; color: #ff4444; cursor: pointer; margin-left: 10px; }
+.cart-total-section { margin-top: 20px; font-size: 1.4rem; font-weight: bold; text-align: right; }
+.hidden { display: none; }
+.input-field { width: 100%; padding: 12px; margin: 8px 0; background: #333; border: 1px solid #444; color: white; border-radius: 5px; }
+
+footer { text-align: center; padding: 40px; background: #000; color: var(--text-gray); font-size: 0.8rem; }
